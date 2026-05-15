@@ -1,0 +1,160 @@
+/* Admin 3D depth & motion */
+
+.admin-scene {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.admin-scene span {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: 0.35;
+    animation: adminFloat 12s ease-in-out infinite;
+}
+
+.admin-scene .a1 {
+    width: 280px; height: 280px;
+    background: rgba(225, 29, 72, 0.35);
+    top: 10%; left: -5%;
+}
+.admin-scene .a2 {
+    width: 220px; height: 220px;
+    background: rgba(124, 58, 237, 0.3);
+    bottom: 15%; right: 5%;
+    animation-delay: -4s;
+}
+.admin-scene .a3 {
+    width: 160px; height: 160px;
+    background: rgba(59, 130, 246, 0.25);
+    top: 45%; right: 30%;
+    animation-delay: -7s;
+}
+
+@keyframes adminFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-24px) scale(1.05); }
+}
+
+.admin-body .login-wrap,
+.admin-body .admin-shell {
+    position: relative;
+    z-index: 1;
+}
+
+.login-card {
+    transform-style: preserve-3d;
+    perspective: 900px;
+}
+
+.login-logo {
+    transform: translateZ(24px);
+    animation: adminLogoFloat 4s ease-in-out infinite;
+}
+
+@keyframes adminLogoFloat {
+    0%, 100% { transform: translateZ(24px) rotateY(0deg); }
+    50% { transform: translateZ(32px) rotateY(8deg); }
+}
+
+.metric-card {
+    transform-style: preserve-3d;
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-8px) rotateX(5deg) rotateY(-2deg);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4);
+}
+
+.metric-icon {
+    transform: translateZ(14px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.data-panel {
+    transform-style: preserve-3d;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.data-panel:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.sidebar {
+    box-shadow: 8px 0 32px rgba(0, 0, 0, 0.25);
+}
+
+.sidebar-brand i {
+    filter: drop-shadow(0 6px 12px rgba(225, 29, 72, 0.45));
+}
+
+.btn-admin-resolve {
+    background: linear-gradient(135deg, #22c55e, #059669);
+    color: #fff;
+    border: none;
+    padding: 0.45rem 0.85rem;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(34, 197, 94, 0.35);
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.btn-admin-resolve:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.btn-admin-resolve:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.delivery-ok { color: #86efac; font-weight: 600; }
+.delivery-zero { color: var(--muted); }
+
+.admin-toast {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 999;
+    padding: 0.85rem 1.1rem;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    animation: toastIn 0.25s ease;
+}
+
+.admin-toast.success { background: #166534; color: #bbf7d0; }
+.admin-toast.error { background: #7f1d1d; color: #fecaca; }
+
+.login-card {
+    background-image: linear-gradient(135deg, rgba(124,58,237,0.08), rgba(225,29,72,0.06));
+}
+
+.data-panel::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #e11d48, #7c3aed, #3b82f6);
+    opacity: 0.7;
+}
+
+.data-panel { position: relative; }
+
+.topbar {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes toastIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin — ShaktiSafe</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/theme.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/admin-3d.css">
+    <script src="/js/theme.js"></script>
+</head>
+<body class="admin-body">
+    <div class="admin-scene" aria-hidden="true">
+        <span class="a1"></span>
+        <span class="a2"></span>
+        <span class="a3"></span>
+    </div>
+    <div id="loginScreen" class="login-wrap">
+        <div class="login-card">
+            <div class="login-brand">
+                <span class="login-logo"><i class="fas fa-shield-halved"></i></span>
+                <h1>ShaktiSafe Admin</h1>
+                <p>Secure dashboard for platform management</p>
+            </div>
+            <label for="adminUser">Username</label>
+            <input type="text" id="adminUser" placeholder="admin" autocomplete="username">
+            <label for="adminPass">Password</label>
+            <div class="password-field" data-toggle-password>
+                <input type="password" id="adminPass" placeholder="••••••••" autocomplete="current-password">
+                <button type="button" class="eye-btn" aria-label="Show password"><i class="fas fa-eye"></i></button>
+            </div>
+            <button type="button" id="loginBtn" class="btn btn-primary">Sign in</button>
+            <p id="loginError" class="err"></p>
+            <a href="/index.html" class="back"><i class="fas fa-arrow-left"></i> Back to app</a>
+        </div>
+    </div>
+
+    <div id="dashboard" class="admin-shell hidden">
+        <aside class="sidebar">
+            <a href="/index.html" class="sidebar-brand">
+                <i class="fas fa-shield-halved"></i>
+                <span>ShaktiSafe</span>
+            </a>
+            <nav class="sidebar-nav">
+                <span class="nav-label">Overview</span>
+                <a href="#overview" class="nav-item active"><i class="fas fa-chart-pie"></i> Dashboard</a>
+                <a href="#usersPanel" class="nav-item"><i class="fas fa-users"></i> Users</a>
+                <a href="#contactsPanel" class="nav-item"><i class="fas fa-address-book"></i> Contacts</a>
+                <a href="#alertsPanel" class="nav-item"><i class="fas fa-bell"></i> Alerts</a>
+                <a href="#feedbackPanel" class="nav-item"><i class="fas fa-star"></i> Feedback</a>
+            </nav>
+            <div class="sidebar-foot">
+                <button type="button" class="theme-toggle" aria-label="Toggle theme"><i class="fas fa-sun"></i></button>
+                <span id="adminServerStatus" class="status-pill checking">Checking</span>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p class="topbar-sub">Monitor users, contacts, and emergency alerts</p>
+                </div>
+                <div class="topbar-actions">
+                    <button type="button" id="refreshBtn" class="btn btn-ghost"><i class="fas fa-rotate"></i> Refresh</button>
+                    <button type="button" id="clearBtn" class="btn btn-danger-outline"><i class="fas fa-trash"></i> Clear data</button>
+                    <button type="button" id="logoutBtn" class="btn btn-ghost"><i class="fas fa-right-from-bracket"></i> Logout</button>
+                </div>
+            </header>
+
+            <div id="overview" class="admin-content">
+                <div class="metrics">
+                    <article class="metric-card">
+                        <div class="metric-icon users"><i class="fas fa-users"></i></div>
+                        <div class="metric-body">
+                            <span id="statUsers" class="metric-value">0</span>
+                            <span class="metric-label">Registered users</span>
+                        </div>
+                    </article>
+                    <article class="metric-card">
+                        <div class="metric-icon contacts"><i class="fas fa-address-book"></i></div>
+                        <div class="metric-body">
+                            <span id="statContacts" class="metric-value">0</span>
+                            <span class="metric-label">Emergency contacts</span>
+                        </div>
+                    </article>
+                    <article class="metric-card">
+                        <div class="metric-icon alerts"><i class="fas fa-bell"></i></div>
+                        <div class="metric-body">
+                            <span id="statAlerts" class="metric-value">0</span>
+                            <span class="metric-label">SOS alerts</span>
+                        </div>
+                    </article>
+                    <article class="metric-card">
+                        <div class="metric-icon feedback"><i class="fas fa-star"></i></div>
+                        <div class="metric-body">
+                            <span id="statAvgRating" class="metric-value">—</span>
+                            <span class="metric-label">Average rating</span>
+                        </div>
+                    </article>
+                    <article class="metric-card">
+                        <div class="metric-icon reviews"><i class="fas fa-comments"></i></div>
+                        <div class="metric-body">
+                            <span id="statFeedback" class="metric-value">0</span>
+                            <span class="metric-label">User reviews</span>
+                        </div>
+                    </article>
+                </div>
+
+                <section id="usersPanel" class="data-panel">
+                    <div class="panel-head">
+                        <h2><i class="fas fa-users"></i> Users</h2>
+                        <span class="panel-badge" id="usersCount">0</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table id="usersTable">
+                            <thead><tr><th>Name</th><th>Email</th><th>Phone</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="contactsPanel" class="data-panel">
+                    <div class="panel-head">
+                        <h2><i class="fas fa-address-book"></i> Contacts</h2>
+                        <span class="panel-badge" id="contactsCount">0</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table id="contactsTable">
+                            <thead><tr><th>Owner</th><th>Name</th><th>Phone</th><th>Email</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="alertsPanel" class="data-panel">
+                    <div class="panel-head">
+                        <h2><i class="fas fa-bell"></i> Alerts</h2>
+                        <span class="panel-badge" id="alertsCount">0</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table id="alertsTable">
+                            <thead><tr><th>User</th><th>Time</th><th>SMS</th><th>Email</th><th>Status</th><th>Resolved by</th><th>Action</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="feedbackPanel" class="data-panel">
+                    <div class="panel-head">
+                        <h2><i class="fas fa-star"></i> Feedback &amp; ratings</h2>
+                        <span class="panel-badge" id="feedbackCount">0</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table id="feedbackTable">
+                            <thead><tr><th>Rating</th><th>Name</th><th>Email</th><th>Message</th><th>Time</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <footer class="admin-footer">
+                ShaktiSafe Admin &copy; 2026 · Smart Women Safety System
+            </footer>
+        </div>
+    </div>
+
+    <script src="/js/api-client.js"></script>
+    <script src="/js/ui-utils.js"></script>
+    <script src="/js/theme.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>

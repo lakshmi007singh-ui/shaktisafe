@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShaktiSafe — Smart Women Safety</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="/css/theme.css">
+    <link rel="stylesheet" href="/css/app.css">
+    <link rel="stylesheet" href="/css/features.css">
+    <link rel="stylesheet" href="/css/effects-3d.css">
+    <link rel="stylesheet" href="/css/feedback.css">
+    <script src="/js/theme.js"></script>
+</head>
+<body>
+    <header class="header">
+        <a href="#hero" class="logo"><i class="fas fa-shield-halved"></i> ShaktiSafe</a>
+        <nav class="nav">
+            <a href="#hero">Home</a>
+            <a href="#assistSection">Voice</a>
+            <a href="#sosSection">SOS</a>
+            <a href="#contactsSection">Contacts</a>
+            <a href="#safetySection">Resources</a>
+            <a href="#feedbackSection">Feedback</a>
+            <a href="/admin.html" class="nav-admin">Admin</a>
+        </nav>
+        <div class="header-actions">
+            <button type="button" class="theme-toggle" aria-label="Toggle theme"><i class="fas fa-sun"></i></button>
+        </div>
+    </header>
+
+    <div class="scene-3d" aria-hidden="true">
+        <span class="float-shape s1"></span>
+        <span class="float-shape s2"></span>
+        <span class="float-shape s3"></span>
+        <span class="float-shape s4"></span>
+        <span class="float-shape s5"></span>
+        <span class="float-shape s6"></span>
+        <span class="float-icon fi1"><i class="fas fa-shield-halved"></i></span>
+        <span class="float-icon fi2"><i class="fas fa-location-crosshairs"></i></span>
+        <span class="float-icon fi3"><i class="fas fa-heart-pulse"></i></span>
+    </div>
+
+    <main class="main">
+        <section id="hero" class="hero">
+            <div class="hero-3d-wrap">
+                <div class="hero-orb" aria-hidden="true">
+                    <div class="hero-orb-ring"></div>
+                    <div class="hero-orb-core"><i class="fas fa-shield-halved"></i></div>
+                </div>
+            </div>
+            <span class="hero-badge"><i class="fas fa-shield-heart"></i> Smart Women Safety System</span>
+            <h1>Your safety, one tap away</h1>
+            <p>Register, add emergency contacts, and send SOS alerts with live GPS — AI chatbot &amp; voice assistant included.</p>
+        </section>
+
+        <div class="feature-strip">
+            <button type="button" class="feature-pill feature-link" data-nav="chat">
+                <div class="feature-pill-icon ai"><i class="fas fa-robot"></i></div>
+                <div>
+                    <h3>AI Safety Chat</h3>
+                    <p>Ask Shakti about SOS, helplines, rights &amp; more — tap to open chat.</p>
+                    <span class="feature-go">Open chat →</span>
+                </div>
+            </button>
+            <button type="button" class="feature-pill feature-link" data-nav="voice">
+                <div class="feature-pill-icon voice"><i class="fas fa-microphone"></i></div>
+                <div>
+                    <h3>Voice Commands</h3>
+                    <p>Say "SOS", "helpline", or "help" — hands-free when you need it most.</p>
+                    <span class="feature-go">Go to voice →</span>
+                </div>
+            </button>
+            <button type="button" class="feature-pill feature-link" data-nav="hindi">
+                <div class="feature-pill-icon voice"><i class="fas fa-language"></i></div>
+                <div>
+                    <h3>Hindi Voice Assistant</h3>
+                    <p>Speak in Hindi or English — hands-free voice commands.</p>
+                    <span class="feature-go">Open voice →</span>
+                </div>
+            </button>
+        </div>
+
+        <div class="visual-showcase" aria-label="Quick actions">
+            <button type="button" class="showcase-tile feature-link" data-nav="sos" data-info="sos">
+                <div class="showcase-img" style="background-image:url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=600&amp;q=80')"></div>
+                <div class="showcase-body">
+                    <span class="showcase-icon"><i class="fas fa-triangle-exclamation"></i></span>
+                    <h3>Emergency SOS</h3>
+                    <p>One-tap alert with live GPS to your contacts</p>
+                </div>
+            </button>
+            <button type="button" class="showcase-tile feature-link" data-nav="contacts" data-info="contacts">
+                <div class="showcase-img" style="background-image:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&amp;q=80')"></div>
+                <div class="showcase-body">
+                    <span class="showcase-icon contacts"><i class="fas fa-user-group"></i></span>
+                    <h3>Trusted contacts</h3>
+                    <p>Add family &amp; friends who get instant alerts</p>
+                </div>
+            </button>
+            <button type="button" class="showcase-tile feature-link" data-nav="map" data-info="map">
+                <div class="showcase-img" style="background-image:url('https://images.unsplash.com/photo-1524661136852-99d2ac87e560?w=600&amp;q=80')"></div>
+                <div class="showcase-body">
+                    <span class="showcase-icon map"><i class="fas fa-location-dot"></i></span>
+                    <h3>Live location map</h3>
+                    <p>See where SOS was sent — zoom &amp; share link</p>
+                </div>
+            </button>
+        </div>
+
+        <div class="stats">
+            <button type="button" class="stat stat-link" data-nav="auth">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <span id="statUsers">0</span>
+                <label>Users</label>
+            </button>
+            <button type="button" class="stat stat-link" data-nav="history">
+                <div class="stat-icon alerts"><i class="fas fa-bell"></i></div>
+                <span id="statAlerts">0</span>
+                <label>Alerts</label>
+            </button>
+            <button type="button" class="stat stat-link" data-nav="contacts">
+                <div class="stat-icon contacts"><i class="fas fa-address-book"></i></div>
+                <span id="statContacts">0</span>
+                <label>Contacts</label>
+            </button>
+        </div>
+
+        <div class="icon-3d-gallery">
+            <button type="button" class="icon-3d-card feature-link" data-nav="contacts" data-info="contacts" style="--img:url('https://images.unsplash.com/photo-1594385208979-2a88a19b6910?w=400&amp;q=80')">
+                <span class="icon-3d-badge"><i class="fas fa-shield-heart"></i></span>
+                <span>Safe travel</span>
+                <span class="icon-3d-go">Add contacts →</span>
+            </button>
+            <button type="button" class="icon-3d-card feature-link" data-nav="chat" data-info="chat" style="--img:url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&amp;q=80')">
+                <span class="icon-3d-badge chat"><i class="fas fa-robot"></i></span>
+                <span>AI Shakti</span>
+                <span class="icon-3d-go">Open chat →</span>
+            </button>
+            <button type="button" class="icon-3d-card feature-link" data-nav="sos" data-info="sos" style="--img:url('https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=400&amp;q=80')">
+                <span class="icon-3d-badge alert"><i class="fas fa-bell"></i></span>
+                <span>Instant SOS</span>
+                <span class="icon-3d-go">Send SOS →</span>
+            </button>
+            <button type="button" class="icon-3d-card feature-link" data-nav="rights" data-info="rights" style="--img:url('https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&amp;q=80')">
+                <span class="icon-3d-badge legal"><i class="fas fa-scale-balanced"></i></span>
+                <span>Your rights</span>
+                <span class="icon-3d-go">Learn more →</span>
+            </button>
+        </div>
+
+        <section id="quickInfoPanel" class="card info-panel hidden" aria-live="polite">
+            <div class="info-panel-head">
+                <h2 id="infoPanelTitle"><i class="fas fa-circle-info"></i> Quick guide</h2>
+                <button type="button" id="infoPanelClose" class="info-panel-close" aria-label="Close"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="infoPanelBody" class="info-panel-body"></div>
+            <div id="infoPanelActions" class="info-panel-actions"></div>
+        </section>
+
+        <div id="sessionBar" class="session hidden">
+            <div>
+                <strong id="sessionName">User</strong>
+                <small id="sessionEmail">email</small>
+            </div>
+            <button type="button" id="logoutBtn" class="btn btn-ghost">Sign out</button>
+        </div>
+
+        <div id="authPanel" class="auth-wrap">
+            <div class="auth-3d-deco" aria-hidden="true">
+                <span class="auth-orb"><i class="fas fa-user-shield"></i></span>
+            </div>
+            <div class="card card-account card-3d">
+                <h2><i class="fas fa-user"></i> Account</h2>
+                <div class="tabs">
+                    <button type="button" class="tab active" data-tab="login">Sign in</button>
+                    <button type="button" class="tab" data-tab="register">Register</button>
+                </div>
+
+                <div id="loginPanel" class="tab-panel active">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email">
+                    <label>Password</label>
+                    <div class="password-field" data-toggle-password>
+                        <input type="password" id="loginPassword" placeholder="Your password" autocomplete="current-password">
+                        <button type="button" class="eye-btn" aria-label="Show password"><i class="fas fa-eye"></i></button>
+                    </div>
+                    <button type="button" id="loginBtn" class="btn btn-primary">Sign in</button>
+                </div>
+
+                <div id="registerPanel" class="tab-panel">
+                    <label>Full name</label>
+                    <input type="text" id="regName" placeholder="Your name">
+                    <label>Email</label>
+                    <input type="email" id="regEmail" placeholder="you@example.com">
+                    <label>Password</label>
+                    <div class="password-field" data-toggle-password>
+                        <input type="password" id="regPassword" placeholder="Min. 6 characters">
+                        <button type="button" class="eye-btn" aria-label="Show password"><i class="fas fa-eye"></i></button>
+                    </div>
+                    <label>Mobile (10 digits)</label>
+                    <input type="tel" id="regPhone" placeholder="9876543210" maxlength="10">
+                    <small class="field-hint" id="regPhoneError"></small>
+                    <button type="button" id="registerBtn" class="btn btn-primary">Create account</button>
+                </div>
+            </div>
+        </div>
+
+        <section id="assistSection" class="card assist-section">
+            <div class="assist-grid">
+                <div class="assist-info">
+                    <h2><i class="fas fa-microphone-lines"></i> Voice Safety Assistant</h2>
+                    <p>Choose <strong>Hindi</strong> or <strong>English</strong>, tap the mic and speak — works best in Chrome/Edge.</p>
+                    <div class="voice-lang-toggle">
+                        <button type="button" class="voice-lang-btn active" data-voice-lang="hi">हिंदी</button>
+                        <button type="button" class="voice-lang-btn" data-voice-lang="en">English</button>
+                    </div>
+                </div>
+                <div class="voice-wrap">
+                    <div id="voiceBtnRing" class="voice-btn-ring">
+                        <button type="button" id="voiceBtn" class="voice-btn" aria-label="Start voice command">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                    </div>
+                    <p id="voiceStatus" class="voice-status">Tap microphone to speak</p>
+                    <p class="voice-label">You said:</p>
+                    <div id="voiceTranscript" class="voice-transcript">Your speech will appear here…</div>
+                    <p class="voice-label">Shakti replies:</p>
+                    <div id="voiceReply" class="voice-reply">—</div>
+                    <div class="voice-chips">
+                        <button type="button" class="voice-chip" data-voice-cmd="मदद">मदद</button>
+                        <button type="button" class="voice-chip" data-voice-cmd="बचाओ SOS">SOS</button>
+                        <button type="button" class="voice-chip" data-voice-cmd="हेल्पलाइन 1091">हेल्पलाइन</button>
+                        <button type="button" class="voice-chip" data-voice-cmd="पुलिस">पुलिस</button>
+                        <button type="button" class="voice-chip" data-voice-cmd="help me add contact">add contact</button>
+                        <button type="button" class="voice-chip" data-voice-cmd="मदद">help</button>
+                        <button type="button" class="voice-chip" data-voice-cmd="संपर्क जोड़ना">संपर्क</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sosSection" class="card sos hidden" data-auth>
+            <div class="sos-visual" aria-hidden="true">
+                <div class="sos-sphere"><i class="fas fa-bell"></i></div>
+            </div>
+            <h2><i class="fas fa-bell"></i> Emergency SOS</h2>
+            <div class="sos-notify-box">
+                <h3><i class="fas fa-circle-info"></i> What happens after SOS?</h3>
+                <ol class="notify-steps">
+                    <li>
+                        <i class="fas fa-location-dot"></i>
+                        <span><strong>Live GPS</strong> — Your exact location is captured instantly.</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-sms"></i>
+                        <span><strong>SMS alert</strong> — Emergency SMS is sent to every contact's mobile number.</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <span><strong>Email alert</strong> — Email with your location link goes to contacts with email saved.</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-map"></i>
+                        <span><strong>Live map</strong> — Your position appears on the map below.</span>
+                    </li>
+                </ol>
+            </div>
+            <p class="muted">Hold button for 3 seconds</p>
+            <button type="button" id="sosBtn" class="sos-btn">PRESS FOR SOS</button>
+            <div id="sosStatus" class="sos-result"></div>
+            <div id="deliveryPanel" class="delivery-panel hidden"></div>
+        </section>
+
+        <div class="grid hidden" data-auth>
+            <section class="card">
+                <h2><i class="fas fa-address-book"></i> Contacts (<span id="contactCountBadge">0</span>)</h2>
+                <ul id="contactList" class="list"></ul>
+            </section>
+            <section id="contactsSection" class="card">
+                <h2><i class="fas fa-user-plus"></i> Add contact</h2>
+                <label>Name</label>
+                <input type="text" id="contactName" placeholder="e.g. Mother">
+                <label>Phone</label>
+                <input type="tel" id="contactPhone" maxlength="10" placeholder="10-digit mobile">
+                <small class="field-hint" id="contactPhoneError"></small>
+                <label>Email</label>
+                <input type="email" id="contactEmail" placeholder="contact@email.com">
+                <label>Relationship</label>
+                <select id="contactRelation">
+                    <option>Father</option><option>Mother</option><option>Brother</option>
+                    <option>Sister</option><option>Friend</option><option>Spouse</option>
+                    <option>Police</option><option>Other</option>
+                </select>
+                <button type="button" id="addContactBtn" class="btn btn-primary">Add contact</button>
+            </section>
+        </div>
+
+        <div class="grid hidden" data-auth>
+            <section id="mapSection" class="card map-card card-3d">
+                <h2><i class="fas fa-map-location-dot"></i> Live map</h2>
+                <p class="map-hint">Your SOS location appears here after alert. Zoom and drag to explore.</p>
+                <div class="map-wrap"><div id="map"></div></div>
+            </section>
+            <section id="alertHistorySection" class="card">
+                <h2><i class="fas fa-history"></i> Alert history</h2>
+                <div id="alertHistory" class="list"></div>
+            </section>
+        </div>
+
+        <section id="safetySection" class="card safety-resources">
+            <h2><i class="fas fa-lightbulb"></i> Safety resources</h2>
+            <div class="tips-grid">
+                <button type="button" class="tip-card feature-link tip-3d" data-nav="emergency" data-info="emergency" style="--tip-img:url('https://images.unsplash.com/photo-1556761175-5973de0a32e7?w=500&amp;q=80')">
+                    <div class="tip-icon"><i class="fas fa-phone"></i></div>
+                    <h3>Emergency</h3>
+                    <p>Police <strong>100</strong> · Women helpline <strong>1091</strong> · Ambulance <strong>108</strong></p>
+                    <span class="tip-go">View helplines →</span>
+                </button>
+                <button type="button" class="tip-card feature-link tip-3d" data-nav="contacts" data-info="contacts" style="--tip-img:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=500&amp;q=80')">
+                    <div class="tip-icon"><i class="fas fa-mobile-screen"></i></div>
+                    <h3>Stay connected</h3>
+                    <p>Add family &amp; friends — they get SOS alerts with your live GPS link.</p>
+                    <span class="tip-go">Add contacts →</span>
+                </button>
+                <button type="button" class="tip-card feature-link tip-3d" data-nav="rights" data-info="rights" style="--tip-img:url('https://images.unsplash.com/photo-1589829545855-d10d557cf95f?w=500&amp;q=80')">
+                    <div class="tip-icon"><i class="fas fa-gavel"></i></div>
+                    <h3>Know your rights</h3>
+                    <p>POSH Act 2013 · Free legal aid for women</p>
+                    <span class="tip-go">Ask Shakti →</span>
+                </button>
+            </div>
+        </section>
+
+        <section id="feedbackSection" class="card feedback-section">
+            <div class="feedback-header">
+                <div>
+                    <h2><i class="fas fa-star"></i> Rate ShaktiSafe</h2>
+                    <p>Share your experience — help us improve women&apos;s safety features.</p>
+                </div>
+                <div class="feedback-summary" id="feedbackSummary">
+                    <div class="rating-big">
+                        <span id="avgRating">—</span>
+                        <div class="stars-display" id="avgStars" aria-hidden="true"></div>
+                    </div>
+                    <small id="totalReviews">Loading reviews…</small>
+                </div>
+            </div>
+
+            <div class="feedback-grid">
+                <form id="feedbackForm" class="feedback-form">
+                    <label>Your rating</label>
+                    <div class="star-rating" id="starRating" role="group" aria-label="Rating 1 to 5 stars">
+                        <button type="button" class="star-btn" data-star="1" aria-label="1 star"><i class="fas fa-star"></i></button>
+                        <button type="button" class="star-btn" data-star="2" aria-label="2 stars"><i class="fas fa-star"></i></button>
+                        <button type="button" class="star-btn" data-star="3" aria-label="3 stars"><i class="fas fa-star"></i></button>
+                        <button type="button" class="star-btn" data-star="4" aria-label="4 stars"><i class="fas fa-star"></i></button>
+                        <button type="button" class="star-btn" data-star="5" aria-label="5 stars"><i class="fas fa-star"></i></button>
+                    </div>
+                    <input type="hidden" id="feedbackRating" value="5">
+                    <label>Name (optional)</label>
+                    <input type="text" id="feedbackName" placeholder="Your name" maxlength="100">
+                    <label>Email (optional)</label>
+                    <input type="email" id="feedbackEmail" placeholder="you@example.com" maxlength="150">
+                    <label>Your feedback</label>
+                    <textarea id="feedbackMessage" rows="4" placeholder="What do you like? What can we improve? (min 10 characters)" maxlength="1000" required></textarea>
+                    <button type="submit" class="btn btn-primary" id="feedbackSubmitBtn"><i class="fas fa-paper-plane"></i> Submit feedback</button>
+                </form>
+
+                <div class="feedback-recent">
+                    <h3><i class="fas fa-comments"></i> Recent reviews</h3>
+                    <div id="feedbackRecentList" class="feedback-recent-list">
+                        <p class="empty">No reviews yet — be the first!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        ShaktiSafe &copy; 2026 · Smart Women Safety System
+    </footer>
+    <div id="toasts" class="toasts"></div>
+
+    <div class="chatbot-widget">
+        <div id="chatPanel" class="chat-panel hidden">
+            <div class="chat-header">
+                <div class="chat-avatar"><i class="fas fa-robot"></i></div>
+                <div class="chat-header-text">
+                    <h3>Shakti AI</h3>
+                    <span>Safety assistant online</span>
+                </div>
+                <button type="button" id="chatClose" class="chat-close" aria-label="Close chat"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="chatMessages" class="chat-messages"></div>
+            <div class="chat-quick">
+                <button type="button" data-chat-quick="SOS कैसे भेजें?">SOS / SOS</button>
+                <button type="button" data-chat-quick="हेल्पलाइन नंबर">Helplines</button>
+                <button type="button" data-chat-quick="संपर्क कैसे जोड़ें?">Contacts</button>
+                <button type="button" data-chat-quick="SMS कैसे काम करता है?">SMS</button>
+            </div>
+            <div class="chat-input-row">
+                <input type="text" id="chatInput" placeholder="Ask about safety, SOS, helplines…" maxlength="500" autocomplete="off">
+                <button type="button" id="chatSend" class="chat-send" aria-label="Send"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+        <button type="button" id="chatFab" class="chat-fab" aria-label="Open chat">
+            <i class="fas fa-comments"></i>
+            <span class="chat-fab-badge"></span>
+        </button>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/js/api-client.js"></script>
+    <script src="/js/validators.js"></script>
+    <script src="/js/ui-utils.js"></script>
+    <script src="/js/chatbot.js"></script>
+    <script src="/js/voice-assist.js"></script>
+    <script src="/js/feedback.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>

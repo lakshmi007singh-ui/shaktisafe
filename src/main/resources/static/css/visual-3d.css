@@ -1,0 +1,222 @@
+/* 3D-style visuals — CSS depth, no external images required */
+
+.hero-scene {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem 1.5rem;
+    perspective: 900px;
+}
+
+.hero-3d-wrap {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    margin-bottom: 1.5rem;
+    transform-style: preserve-3d;
+    animation: floatShield 4s ease-in-out infinite;
+}
+
+@keyframes floatShield {
+    0%, 100% { transform: translateY(0) rotateY(-8deg); }
+    50% { transform: translateY(-12px) rotateY(8deg); }
+}
+
+.hero-3d-shield {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    font-size: 4rem;
+    color: #fff;
+    background: linear-gradient(145deg, #e11d48 0%, #7c3aed 50%, #be123c 100%);
+    border-radius: 28px;
+    box-shadow:
+        0 20px 50px rgba(225, 29, 72, 0.45),
+        0 8px 0 #831843,
+        inset 0 2px 0 rgba(255, 255, 255, 0.25);
+    transform: rotateX(12deg) rotateY(-12deg);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+.hero-3d-ring {
+    position: absolute;
+    inset: -18px;
+    border-radius: 50%;
+    border: 2px dashed rgba(167, 139, 250, 0.35);
+    animation: spinRing 12s linear infinite;
+    transform: rotateX(60deg);
+}
+
+@keyframes spinRing {
+    to { transform: rotateX(60deg) rotateZ(360deg); }
+}
+
+.hero-3d-orbs {
+    position: absolute;
+    inset: -40px;
+    pointer-events: none;
+}
+.hero-3d-orbs span {
+    position: absolute;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fda4af, #e11d48);
+    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.5);
+}
+.hero-3d-orbs span:nth-child(1) { top: 0; left: 50%; animation: orbFloat 3s ease-in-out infinite; }
+.hero-3d-orbs span:nth-child(2) { bottom: 10%; right: 0; animation: orbFloat 3.5s ease-in-out 0.5s infinite; }
+.hero-3d-orbs span:nth-child(3) { bottom: 20%; left: 0; background: radial-gradient(circle, #c4b5fd, #7c3aed); animation: orbFloat 4s ease-in-out 1s infinite; }
+
+@keyframes orbFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-8px) scale(1.15); }
+}
+
+.stat-3d {
+    transform: translateZ(0);
+    box-shadow:
+        0 1px 0 rgba(255,255,255,0.06) inset,
+        0 12px 28px rgba(0,0,0,0.35),
+        0 4px 0 rgba(0,0,0,0.2);
+}
+.stat-3d:hover {
+    transform: translateY(-6px) scale(1.02);
+}
+
+.sos-3d-btn-wrap {
+    perspective: 600px;
+    margin: 1rem 0;
+}
+
+.sos-btn-3d {
+    position: relative;
+    transform: rotateX(8deg);
+    box-shadow:
+        0 14px 0 #7f1d1d,
+        0 20px 40px rgba(0,0,0,0.4),
+        inset 0 2px 0 rgba(255,255,255,0.2) !important;
+    transition: transform 0.15s, box-shadow 0.15s !important;
+}
+.sos-btn-3d:active {
+    transform: rotateX(8deg) translateY(6px);
+    box-shadow:
+        0 6px 0 #7f1d1d,
+        0 10px 20px rgba(0,0,0,0.35),
+        inset 0 2px 0 rgba(255,255,255,0.15) !important;
+}
+
+/* SOS notification flow */
+.sos-flow-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin: 1.25rem 0 0.75rem;
+    color: rgba(255,255,255,0.95);
+    text-align: left;
+}
+
+.sos-steps {
+    list-style: none;
+    display: grid;
+    gap: 0.65rem;
+    text-align: left;
+}
+
+.sos-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 0.75rem 0.9rem;
+    background: rgba(0,0,0,0.2);
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: rgba(255,255,255,0.9);
+    transition: background 0.3s, border-color 0.3s;
+}
+
+.sos-step.done {
+    background: rgba(34, 197, 94, 0.15);
+    border-color: rgba(34, 197, 94, 0.4);
+}
+
+.sos-step-icon {
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    display: grid; place-items: center;
+    font-size: 0.95rem;
+    background: linear-gradient(145deg, rgba(255,255,255,0.15), rgba(0,0,0,0.2));
+    border-radius: 10px;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.25);
+    transform: translateY(-2px);
+}
+
+.sos-step strong { display: block; font-size: 0.85rem; margin-bottom: 0.15rem; }
+.sos-step .en { color: rgba(255,255,255,0.75); font-size: 0.78rem; }
+
+.bilingual-block p {
+    margin-bottom: 0.35rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+.bilingual-block .en-line { color: var(--text); opacity: 0.9; }
+
+/* Map — fix display */
+.map-card { overflow: hidden; }
+.map-wrap {
+    position: relative;
+    height: 340px;
+    min-height: 340px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04), 0 8px 24px rgba(0,0,0,0.3);
+    background: var(--bg-elevated);
+}
+#map {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 340px;
+    z-index: 1;
+}
+.map-wrap .leaflet-container {
+    width: 100%;
+    height: 100%;
+    font-family: var(--font);
+    background: #1a2332;
+}
+.map-hint {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    z-index: 500;
+    padding: 0.5rem 0.75rem;
+    background: rgba(15, 20, 25, 0.85);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    pointer-events: none;
+}
+
+[data-theme="light"] .map-wrap .leaflet-container {
+    background: #e2e8f0;
+}
+
+.sos-success-panel {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    border-radius: var(--radius-sm);
+    text-align: left;
+    font-size: 0.85rem;
+    color: #bbf7d0;
+    display: none;
+}
+.sos-success-panel.show { display: block; }
+.sos-success-panel h4 { margin-bottom: 0.5rem; color: #86efac; }
